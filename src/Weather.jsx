@@ -7,6 +7,7 @@ function Weather() {
   const [history, setHistory] = useState([]);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [searchedCity, setSearchedCity] = useState("");
 
   const convertTemp = (temp) => {
     if (temp == null) return 0;
@@ -46,6 +47,7 @@ function Weather() {
         setHistory([city, ...history.slice(0, 4)]);
       }
 
+      setSearchedCity(city); 
       setCity("");
 
     } catch (err) {
@@ -88,6 +90,9 @@ function Weather() {
       {weather && !loading && (
         <div className="weather-card glass">
           <p>
+            {searchedCity}
+          </p>
+          <p>
             🌡 {convertTemp(weather.temp).toFixed(1)}°{unit}
           </p>
           <p>☁ {weather.condition}</p>
@@ -116,5 +121,6 @@ function Weather() {
     </div>
   );
 }
+
 
 export default Weather;
